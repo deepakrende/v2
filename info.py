@@ -149,7 +149,12 @@ CUSTOM_FILE_CAPTION = environ.get("CUSTOM_FILE_CAPTION", f"{script.CAPTION}")
 BATCH_FILE_CAPTION = environ.get("BATCH_FILE_CAPTION", CUSTOM_FILE_CAPTION)
 # Extra message sent right after the file + the "will be deleted in 10 mins" notice.
 # Leave empty ('') to send nothing. Paste your own text/HTML here to customize it.
-CUSTOM_MSG = environ.get("CUSTOM_MSG", "")
+CUSTOM_MSG = environ.get("CUSTOM_MSG", "").replace("\\n", "\n")
+# Minutes after which sent movie/batch files auto-delete (also shown in the notice message)
+DELETE_MINS = int(environ.get("DELETE_MINS", "10"))
+# Buttons under the promo message. Format: "Label|https://link" separated by commas;
+# use ";" to start a new row. Example: "Movies|https://t.me/a,Updates|https://t.me/b;Backup|https://t.me/c"
+CUSTOM_BTNS = environ.get("CUSTOM_BTNS", "")
 IMDB_TEMPLATE = environ.get("IMDB_TEMPLATE", f"{script.IMDB_TEMPLATE_TXT}")
 MAX_LIST_ELM = environ.get("MAX_LIST_ELM", None)
 

@@ -28,6 +28,28 @@ except Exception as e:
     logger.error(f"Failed to initialize Cinemagoer (IMDb lookups will be disabled): {e}")
     imdb = None
 TOKENS = {}
+
+def promo_markup():
+    """Build inline buttons from CUSTOM_BTNS ("Label|url,Label|url;Label|url")."""
+    rows = []
+    for row in CUSTOM_BTNS.split(";"):
+        btns = []
+        for item in row.split(","):
+            if "|" not in item:
+                continue
+            label, url = item.split("|", 1)
+            label, url = label.strip(), url.strip()
+            if label and url:
+                btns.append(InlineKeyboardButton(label, url=url))
+        if btns:
+            rows.append(btns)
+    return InlineKeyboardMarkup(rows) if rows else None
+
+async def send_promo(notice_msg):
+    """Send the promo text + buttons as a reply to the 'will be deleted' notice."""
+    markup = promo_markup()
+    text = CUSTOM_MSG or "\u2063"  # invisible char so buttons can be sent without text
+    await notice_msg.reply(text, reply_markup=markup, disable_web_page_preview=True)
 VERIFIED = {}
 BANNED = {}
 SECOND_SHORTENER = {}
